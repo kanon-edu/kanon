@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://madaa-mevhanim.github.io/Madaa/sitemap.xml
+Sitemap: https://kanon-edu.github.io/kanon/sitemap.xml
