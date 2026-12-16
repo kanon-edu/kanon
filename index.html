@@ -3073,44 +3073,7 @@ function openAboutPdf() {
     } catch (err) { console.error(err); }
   }
 
-  document.addEventListener('click', async function(e) {
-    const btn = e.target.closest('button');
-    if (!btn) return;
-    const btnText = btn.innerText || "";
-    const isVisitor = btnText.includes("إرسال للمراجعة");
-    const isAdmin = btnText.includes("إضافة إلى الأرشيف");
-    if (!isVisitor && !isAdmin) return;
-
-    const container = btn.closest('div[style*="position"], .modal, section, div') || document;
-    const inputs = Array.from(container.querySelectorAll('input[type="text"], input[type="url"], input:not([type])')).filter(el => el.offsetParent !== null);
-    const selects = Array.from(container.querySelectorAll('select')).filter(el => el.offsetParent !== null);
-
-    if (inputs.length >= 1 && selects.length >= 3) {
-      const title = inputs[0].value.trim();
-      const grade = selects[0].options[selects[0].selectedIndex]?.text || selects[0].value;
-      const subject = selects[1].options[selects[1].selectedIndex]?.text || selects[1].value;
-      const lang = selects[2].options[selects[2].selectedIndex]?.text || selects[2].value;
-      const urlInput = inputs.find(i => i.placeholder && (i.placeholder.includes('http') || i.placeholder.includes('رابط')));
-      const url = urlInput ? urlInput.value.trim() : (inputs.length > 1 ? inputs[inputs.length - 1].value.trim() : '');
-
-      if (!title || grade === 'اختر' || subject === 'اختر') return;
-
-      await fetch(API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'submit',
-          title, grade, subject, lang, url,
-          status: isAdmin ? 'approved' : 'pending'
-        })
-      });
-
-      alert(isAdmin ? "✅ تم حفظ الامتحان في Google Sheets ونشره للجميع!" : "✅ تم إرسال امتحانك إلى Google Sheets بانتظار موافقة الإدارة!");
-      setTimeout(loadCloudExams, 1500);
-    }
-  }, true);
-
+  
     const h = Array.from(document.querySelectorAll('h2, h3')).find(el => el.textContent.includes('طلبات الامتحانات قيد المراجعة'));
     if (!h) return;
     let box = document.getElementById('kanon-cloud-box');
